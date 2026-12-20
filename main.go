@@ -1,15 +1,30 @@
 package main
 
 import (
+	"flag"
 	"fmt"
 	"log"
 	"os"
 )
 
 func main() {
-	results, err := googleScrape("surajit jana", "com", "en", nil, 1, 30, 10)
+	proxy := flag.String("proxy", os.Getenv("PROXY_URL"), "optional HTTP proxy URL, e.g. http://user:pass@host:port")
+	pages := flag.Int("pages", 1, "number of Bing result pages to fetch (about 10 results per page)")
+	flag.Parse()
+
+	if *pages < 1 {
+		log.Println("pages must be 1 or more")
+		os.Exit(1)
+	}
+
+	var proxyArg interface{}
+	if *proxy != "" {
+		proxyArg = *proxy
+	}
+
+	results, err := bingScrape("surajit jana", "en", proxyArg, *pages, 10, 10)
 	if err != nil {
-		log.Println("Error searching google:", err)
+		log.Println("Error searching Bing:", err)
 		os.Exit(1)
 	}
 	if len(results) == 0 {

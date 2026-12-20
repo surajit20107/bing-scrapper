@@ -1,4 +1,4 @@
-module github.com/surajit/google-scrapper
+module github.com/surajit/bing-scrapper
 
 go 1.26.8
 
